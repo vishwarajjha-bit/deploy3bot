@@ -59,14 +59,12 @@ def get_bot_paths(bot_name):
         bin_dir = os.path.join(venv_dir, "bin")
     return base_dir, venv_dir, log_file, python_exe, pip_exe, bin_dir
 
-
 def ensure_venv(bot_name):
-    base_dir, venv_dir, _, python_exe, pip_exe, bin_dir = get_bot_paths(bot_name)
+    base_dir, venv_dir, log_file, python_exe, pip_exe, bin_dir = get_bot_paths(bot_name)
     os.makedirs(base_dir, exist_ok=True)
     if not os.path.exists(python_exe):
         venv.create(venv_dir, with_pip=True)
-    return base_dir, venv_dir, python_exe, pip_exe, bin_dir
-
+    return base_dir, venv_dir, log_file, python_exe, pip_exe, bin_dir
 
 def get_local_modules(base_dir):
     local_mods = set()
@@ -99,7 +97,7 @@ def get_required_packages(file_path, base_dir):
 
 
 def install_dependencies(bot_name, script_path):
-    base_dir, _, _, pip_exe, _ = ensure_venv(bot_name)
+    base_dir, _, _, _, pip_exe, _ = ensure_venv(bot_name)  
     subprocess.run([pip_exe, "install", "--upgrade", "pip"], capture_output=True, text=True, timeout=180)
 
     req_file = os.path.join(base_dir, "requirements.txt")
