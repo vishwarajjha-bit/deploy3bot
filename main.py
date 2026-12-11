@@ -11,7 +11,7 @@ import runner
 # ==============================================================================
 # PREMIUM CONFIGURATION, STICKER PACK AUTO-FETCH & CUSTOM EMOJI SUITE
 # ==============================================================================
-BOT_TOKEN = os.getenv("BOT_TOKEN", "9059950099:AAElppMODCk5YDcdqhlJOMKUMsVWMKiGjEs")
+BOT_TOKEN = os.getenv("BOT_TOKEN", "9216010175:AAE-j2w7pxygiAxvlDPMKCy8Sqt5bUORM4o")
 OWNER_IDS = [8710593064]
 
 # Optional direct sticker file_id; if empty, the bot fetches a sticker from STICKER_PACK_NAME
